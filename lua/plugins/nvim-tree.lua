@@ -8,7 +8,7 @@ return {
   config = function()
     require("nvim-tree").setup {
        view = {
-        width = "70%",  -- Ancho del 50% de la pantalla
+        width = "50%",  -- Ancho del 50% de la pantalla
         side = "left",  -- Opcional: especificar el lado (left o right)
       },
     }
