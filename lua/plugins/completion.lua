@@ -1,35 +1,15 @@
+-- Autocompletado
 return {
-  {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-path",
-      "L3MON4D3/LuaSnip",
-      "saadparwaiz1/cmp_luasnip",
-      "rafamadriz/friendly-snippets",  -- snippets de Spring Boot incluidos
+  "saghen/blink.cmp",
+  version = "1.*",
+  dependencies = { "rafamadriz/friendly-snippets" },
+  opts = {
+    -- <CR> acepta, <C-n>/<C-p> navegan, <C-space> abre el menú
+    keymap = { preset = "enter" },
+    completion = {
+      documentation = { auto_show = true, auto_show_delay_ms = 200 },
     },
-    config = function()
-      local cmp = require("cmp")
-      cmp.setup({
-        snippet = {
-          expand = function(args)
-            require("luasnip").lsp_expand(args.body)
-          end,
-        },
-        mapping = cmp.mapping.preset.insert({
-          ["<Tab>"]   = cmp.mapping.select_next_item(),
-          ["<S-Tab>"] = cmp.mapping.select_prev_item(),
-          ["<CR>"]    = cmp.mapping.confirm({ select = true }),
-          ["<C-Space>"] = cmp.mapping.complete(),
-        }),
-        sources = cmp.config.sources({
-          { name = "nvim_lsp" },
-          { name = "luasnip" },
-          { name = "buffer" },
-          { name = "path" },
-        }),
-      })
-    end,
+    signature = { enabled = true },
+    sources = { default = { "lsp", "path", "snippets", "buffer" } },
   },
 }
